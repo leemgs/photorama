@@ -1,30 +1,26 @@
-<!-- Navigation -->
-<nav class="navbar navbar-default navbar-custom navbar-fixed-top" style="margin-right:1em; z-index: 1;">
-    <div class="container-fluid">
-        <!-- Brand and toggle get grouped for better mobile display -->
-        <div class="navbar-header page-scroll">
-            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
-                <i class="fa fa-bars fa-lg"></i>
-            </button>
-        </div>
+<header class="site-header" id="site-header">
+  <nav class="nav-bar" aria-label="Main navigation">
+    <a class="nav-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} — Home">
+      <span class="nav-logo" aria-hidden="true">📷</span>
+      <span>PHOT<span class="dot">•</span>O<span class="dot">•</span>RAMA</span>
+    </a>
 
-        <!-- Collect the nav links, forms, and other content for toggling -->
-        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-            <ul class="nav navbar-nav navbar-right" style="margin-right:1em; text-shadow: -.025em -.025em 0 rgba(0, 133, 161, 0.75), .025em -.025em 0 rgba(0, 133, 161, 0.75), -.025em .025em 0 rgba(0, 133, 161, 0.75), .025em .025em 0 rgba(0, 133, 161, 0.75);">
-               {% for nav_hash in site.nav %}
-          {% for nav_item in nav_hash %}
-            {% assign lowercase_nav_item = nav_item[0] | downcase %}
-            {% if page.active == lowercase_nav_item %}
-              <li class="active"><a href="{{ nav_item[1] }}">{{ nav_item[0] }}</a></li>
-            {% else %}
-              <li><a href="{{ nav_item[1] }}">{{ nav_item[0] }}</a></li>
-            {% endif %}
-          {% endfor %}
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">☰</button>
+
+    <ul class="nav-menu" id="nav-menu">
+      {% for nav_hash in site.nav %}
+        {% for nav_item in nav_hash %}
+          {% assign lowercase_nav_item = nav_item[0] | downcase %}
+          <li>
+            <a class="nav-link{% if page.active == lowercase_nav_item %} active{% endif %}"
+               href="{{ nav_item[1] | relative_url }}"
+               {% if page.active == lowercase_nav_item %}aria-current="page"{% endif %}>{{ nav_item[0] | capitalize }}</a>
+          </li>
         {% endfor %}
-                            </ul>
-        </div>
-        <!-- /.navbar-collapse -->
-    </div>
-    <!-- /.container -->
-</nav>
-
+      {% endfor %}
+      <li>
+        <button class="nav-search js-search-open" type="button" aria-label="사이트 검색">🔍 <span>Search</span></button>
+      </li>
+    </ul>
+  </nav>
+</header>

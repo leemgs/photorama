@@ -1,23 +1,11 @@
-<a href="javascript:void(0)" title="SEARCH" onclick="superSearch.toggle()" class="super-search-btn">
-<span class="fa fa-search" style="font-size:1em; position:fixed; right: .75em; top: 1em; z-index: 2;"></span>
-</a>
-<div class="super-search" id="js-super-search">
-<a href="javascript:void(0)" onclick="superSearch.toggle()" class="super-search__close-btn"">
-<span class="fa fa-close" style="font-size:48px;"></span>
-</a>
-<input type="text" placeholder="Type here to search" class="super-search__input" id="js-super-search__input">
-<ul class="super-search__results" id="js-super-search__results"></ul>
+<div class="search-overlay" id="js-super-search" data-index="{{ '/search.json' | relative_url }}" hidden role="dialog" aria-modal="true" aria-label="사이트 검색">
+  <div class="search-panel">
+    <div class="search-form" role="search">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input id="js-super-search__input" class="search-input" type="search" placeholder="앨범·페이지 검색 (2글자 이상)" autocomplete="off" aria-label="검색어">
+      <button class="search-close" id="search-close" type="button" aria-label="검색 닫기">✕</button>
+    </div>
+    <ul class="search-results" id="js-super-search__results" aria-live="polite"></ul>
+    <p class="search-hint">ESC 닫기 · ↑ ↓ 이동 · Enter 열기 · 어디서나 <strong>/</strong> 로 검색</p>
+  </div>
 </div>
-
-
-
- <script src="{{ site.baseurl }}/js/super-search.js"></script>
-
-<script>
-superSearch({
-    searchFile: '{{ site.baseurl }}/feed.xml',
-    searchSelector: '#js-super-search', // CSS Selector for search container element.
-    inputSelector: '#js-super-search__input', // CSS selector for <input>
-    resultsSelector: '#js-super-search__results' // CSS selector for results container
-});
-</script>

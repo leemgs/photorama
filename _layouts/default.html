@@ -1,26 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
-
 {% include head.html %}
-
-<head>
-{% if page.url == "/404.html" %}<meta http-equiv="refresh" content="5; url={{ site.baseurl }}/journal" />{% endif %}
-</head>
-
-<body>
-
-    {% include nav.html %}
-
+<body class="{% if page.url == '/' %}home-page{% else %}inner-page{% endif %}">
+  {% include nav.html %}
+  <main id="content" class="site-main">
     {{ content }}
-
-    {% include search.html %}
-
-    {% include newsletter.html %}
-
-    {% include footer.html %}
-
-   {% include Scroll_to_Top.html %}  
-
+  </main>
+  {% include footer.html %}
+  {% include search.html %}
+  {% include Scroll_to_Top.html %}
 </body>
-
 </html>

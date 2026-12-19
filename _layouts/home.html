@@ -1,20 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
 {% include head.html %}
-<link rel="shortcut icon" href="{{ root_url }}/favicon.ico?" type="image/x-icon">
-<link rel="icon" href="{{ root_url }}/favicon.ico?" type="image/x-icon">
-</head>
-
-<body>
-
-
-    {% include nav.html %}
-
+<body class="home-page">
+  {% include nav.html %}
+  <main id="content" class="site-main home-main">
     {{ content }}
-
-    </body>
-
+  </main>
+  {% include footer.html %}
+  {% include search.html %}
+  {% include Scroll_to_Top.html %}
+</body>
 </html>
-

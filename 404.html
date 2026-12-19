@@ -1,11 +1,17 @@
 ---
 layout: page
+title: "Page not found"
+description: "404"
 header-img: "img/404.jpg"
 permalink: "/404.html"
-redirect_to: "baseurl/gallery/"
 ---
 
-<p><h1>Whoops, this page doesn't exist.</p>
-<p>You will be redirected to the <a href="{{ site.baseurl }}/">Main webpage</a> in few seconds.</p></h1>
-
-</div>
+<section class="card notfound">
+  <h2>Whoops, this page doesn't exist.</h2>
+  <p>찾으시는 페이지가 없거나 이동되었습니다. 홈으로 돌아가거나 앨범을 둘러보세요.</p>
+  <div class="home-actions">
+    <a class="btn btn-primary" href="{{ '/' | relative_url }}">🏠 Home</a>
+    <a class="btn btn-ghost" href="{{ '/gallery/' | relative_url }}">📷 Gallery</a>
+    <a class="btn btn-ghost" href="{{ '/search/' | relative_url }}">🔍 Search</a>
+  </div>
+</section>

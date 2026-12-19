@@ -2,105 +2,32 @@
 layout: page
 title: Search
 description: "What are you looking for?"
-header-img: "img/archive-bg.jpg"
+header-img: "img/misc-bg.jpg"
 permalink: /search/
 ---
 
-
-<style type="text/css">
-            
-      #search-input {
-        display: inline-block;
-        color: #008989;
-        background-color: #12161d;
-        border-color: #223333;
-        padding: .5em;
-        width: 100%;
-        font-size: 0.8em;
-      }
-        
-         #search-input:focus {
-        display: inline-block;
-        color: #ddd;
-        background-color: #12161d;
-        border-color: #223333;
-        border-width: thick;
-        border-style: outset;
-        box-shadow: -1px 1px 5px 5px #008989;
-        outline: 0;
-        width: 100%;
-        font-size: 0.8em;
-              }
-
-    </style>
-
-<!-- Html Elements for Search -->
-<input type="text" id="search-input" placeholder="Enter keywords...">
-<ul id="results-container" style="list-style-type: none;"></ul>    
-
-<!-- Script pointing to jekyll-search.js -->
-<script src="{{ site.baseurl }}/js/jekyll-search.js" type="text/javascript"></script>
-
-
-    <script type="text/javascript">
-      SimpleJekyllSearch({
-        searchInput: document.getElementById('search-input'),
-        resultsContainer: document.getElementById('results-container'),
-        json: '{{ site.baseurl }}/search.json',
-        searchResultTemplate: '<li><a href="{url}" title="{desc}">{title}</a></li>',
-        noResultsText: 'No results found',
-        limit: 10,
-        fuzzy: true,
-        exclude: ['Welcome']
-      })
-    </script>
-
-<br>
-  <div id="tags">
-  	<h5>tag cloud</h5>
-   {% assign tags = site.tags | sort %}
-{% for tag in tags %}
- <span class="site-tag">
-    <a href="{{ site.baseurl }}/journal/tag/{{ tag | first | slugify }}/"
-        style="font-size: {{ tag | last | size  |  times: 4 | plus: 80  }}%">
-            {{ tag[0] | replace:'-', ' ' }} ({{ tag | last | size }})
-    </a>
-</span>{% unless forloop.last %}&nbsp;{% endunless %}{% endfor %}
-
+<div class="card search-page" id="site-search" data-index="{{ '/search.json' | relative_url }}">
+  <label class="search-page-label" for="search-input">🔍 사이트 검색</label>
+  <input type="search" id="search-input" class="search-input" placeholder="앨범, 페이지, 키워드 검색…" autocomplete="off">
+  <p class="search-count" id="search-count" aria-live="polite">검색어를 입력해 주세요.</p>
+  <ul id="results-container" class="search-page-results"></ul>
 </div>
 
-
-<style>
-.site-tag a {
-    display: inline-block;
-    margin-right: 12px;
-}
-</style>
-
-<br>
-  <div id="categories">
-  	<h5>categories</h5>
-   {% assign categories = site.categories | sort %}
-{% for category in categories %}
- <span class="site-category">
-    <a href="{{ site.baseurl }}/journal/category/{{ category | first | slugify }}/">
-            {{ category[0] | replace:'-', ' ' }} ({{ category | last | size }})
-    </a>
-</span>{% unless forloop.last %}&nbsp;{% endunless %}{% endfor %}
-
+{% if site.tags.size > 0 %}
+<div class="card" style="margin-top:18px">
+  <h2>Tags</h2>
+  <ul class="cloud-list">
+    {% assign sorted_tags = site.tags | sort %}
+    {% for tag in sorted_tags %}
+    <li><a href="{{ '/journal/tag/' | append: tag[0] | slugify | append: '/' | relative_url }}">{{ tag[0] }} ({{ tag[1] | size }})</a></li>
+    {% endfor %}
+  </ul>
+  <h2>Categories</h2>
+  <ul class="cloud-list">
+    {% assign sorted_categories = site.categories | sort %}
+    {% for category in sorted_categories %}
+    <li><a href="{{ '/journal/category/' | append: category[0] | slugify | append: '/' | relative_url }}">{{ category[0] }} ({{ category[1] | size }})</a></li>
+    {% endfor %}
+  </ul>
 </div>
-
-
-<br>
-<h6>Image Source: <a href="https://unsplash.com/photos/I_LgQ8JZFGE">UNSPLASH</a>
-
-
-<style>
-.site-category a {
-    display: inline-block;
-    margin-right: 12px;
-}
-</style>
-
-
-
+{% endif %}

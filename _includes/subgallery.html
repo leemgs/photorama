@@ -1,28 +1,19 @@
 {% if include.id %}
-  {% assign gallery = page.[include.id] %}
+  {% assign gallery = page[include.id] %}
 {% else %}
   {% assign gallery = page.gallery %}
 {% endif %}
 
-<div class="gallery masonry-gallery">
+<div class="gallery-grid">
   {% for img in gallery %}
-
   <figure class="gallery-item">
-
-	<header class='gallery-icon'>
-
-<a href="{{ site.url }}{{ site.baseurl }}{{ img.image_path }}" class="popup"  title="{{ img.image-caption }}" data-caption="{{ img.image-copyright }}">
-<img src="{{ site.url }}{{ site.baseurl }}{{ img.image_path }}"></a>
-						
-	</header>	
-		
-   <figcaption class='gallery-caption'>
-		<div class="entry-summary" id="{{ img.image-caption }}">
-				<h3>{{img.image-caption}}</h3>
-					<p>{{img.image-copyright}}</p>
-						</div>
-					</figcaption>
-				</figure>
-
+    <a class="gallery-link popup" href="{{ img.image_path | relative_url }}" data-caption="{{ img.image-caption | escape }} · {{ img.image-copyright | escape }}">
+      <img src="{{ img.image_path | relative_url }}" alt="{{ img.image-caption | escape }}" loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      <span>{{ img.image-caption }}</span>
+      <small>{{ img.image-copyright }}</small>
+    </figcaption>
+  </figure>
   {% endfor %}
 </div>

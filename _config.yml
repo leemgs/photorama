@@ -29,9 +29,9 @@ comments :
 
 # Internal nav
 nav:
-  - HOME: "https://leemgs.github.io/photorama/"  
-  - GALLERY: "https://leemgs.github.io/photorama/gallery/"  
-  - ABOUT: "https://leemgs.github.io/photorama/about/"
+  - HOME: "/"
+  - GALLERY: "/gallery/"
+  - ABOUT: "/about/"
 
 # All translation keys
 translations:
@@ -39,8 +39,8 @@ translations:
   permalink: "/404.html"
 
 # Server
-destination:      	 ./_site
-port:             	 4000
+destination: "./_site"
+port: 4000
 
 
 # Build settings
