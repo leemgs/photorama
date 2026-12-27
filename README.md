@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/repo-logo.svg" alt="photorama logo" width="100%">
+</p>
+
 photorama
 =============
 
