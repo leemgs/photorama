@@ -17,7 +17,8 @@ Geunsik's Photorama — a dependency-free Jekyll photo journal, published from t
 - Album grid and responsive photo grid with lazy-loaded photos
 - Accessible lightbox: keyboard arrows, Esc, swipe, caption and photo counter
 - Client-side search overlay (press `/`) and `/search/` page backed by `search.json`
-  (the page also accepts `?q=` in the URL)
+  (the page also accepts `?q=` in the URL); overlay queries rerender when the
+  index finishes loading, and arrow navigation wraps around the result list
 - Scroll-to-top button and RSS feed (`feed.xml`)
 - All styles and scripts the layouts load are local (`css/main.css`, `js/gallery.js`);
   no CDN, jQuery, Bootstrap, or Font Awesome dependencies.
@@ -71,6 +72,12 @@ jekyll serve --baseurl /photorama
 
 Then open `http://localhost:4000/photorama/`. The generated site goes to `_site/`
 (ignored by git).
+
+## Offline regression tests
+
+With Node.js 18 or later, run `node --test _tests/search.test.js` to check
+search overlay loading and keyboard navigation using a synthetic index. These
+tests do not fetch the published site or read album photos.
 
 ## License
 

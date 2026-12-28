@@ -285,13 +285,11 @@
     var selected = -1;
     var lastFocus = null;
 
-    getSearchIndex(searchUrl).then(function (items) { index = items; });
-
     var getLinks = function () { return $all('a', searchResults); };
     var setSelected = function (next) {
       var links = getLinks();
       if (!links.length) { selected = -1; return; }
-      selected = (next + links.length) % links.length;
+      selected = ((next % links.length) + links.length) % links.length;
       links.forEach(function (link, i) { link.classList.toggle('is-selected', i === selected); });
       links[selected].scrollIntoView({ block: 'nearest' });
     };
@@ -308,14 +306,23 @@
       selected = -1;
     };
 
+    var loadOverlayIndex = function () {
+      return getSearchIndex(searchUrl).then(function (items) {
+        index = items;
+        if (!searchOverlay.hidden) runSearch();
+      });
+    };
+    loadOverlayIndex();
+
     var openSearch = function () {
       lastFocus = document.activeElement;
       searchOverlay.hidden = false;
       document.body.classList.add('lb-open');
       searchInput.value = '';
       searchResults.textContent = '';
+      selected = -1;
       searchInput.focus();
-      if (!index.length) getSearchIndex(searchUrl).then(function (items) { index = items; });
+      if (!index.length) loadOverlayIndex();
     };
 
     var closeSearch = function () {
@@ -337,7 +344,7 @@
     searchInput.addEventListener('input', runSearch);
     searchInput.addEventListener('keydown', function (event) {
       if (event.key === 'ArrowDown') { event.preventDefault(); setSelected(selected + 1); }
-      else if (event.key === 'ArrowUp') { event.preventDefault(); setSelected(selected - 1); }
+      else if (event.key === 'ArrowUp') { event.preventDefault(); setSelected(selected < 0 ? getLinks().length - 1 : selected - 1); }
       else if (event.key === 'Enter') {
         var links = getLinks();
         var target = links[selected >= 0 ? selected : 0];
