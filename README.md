@@ -5,10 +5,10 @@
 photorama
 =============
 
-![photorama](https://raw.githubusercontent.com/leemgs/photorama/gh-pages/photorama_thumb.gif)
+![photorama](photorama_thumb.gif)
 
-Geunsik's Photorama — a dependency-free Jekyll photo journal, published from the
-`gh-pages` branch with `baseurl: /photorama` (see `_config.yml`).
+Geunsik's Photorama — a dependency-free Jekyll photo journal. The source is on
+`main`, with `baseurl: /photorama` configured in `_config.yml` for GitHub Pages.
 
 ## Features
 
