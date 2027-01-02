@@ -790,3 +790,9 @@ body.lb-open { overflow: hidden; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* Album overview uses counts from the same Jekyll front matter as the gallery. */
+.album-evidence{margin:14px 0 24px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}
+.album-evidence h2{font-size:18px;line-height:1.4;margin:0 0 4px}.album-evidence p{color:var(--muted);margin:0 0 14px;font-size:14px}
+.album-year-list{display:grid;gap:8px}.album-year{display:grid;grid-template-columns:65px minmax(40px,1fr) minmax(90px,auto);gap:10px;padding:10px;border:1px solid var(--line);border-radius:9px;align-items:center;color:inherit;text-decoration:none}.album-year:hover{text-decoration:none;border-color:var(--line-strong)}.album-year:focus-visible{outline:3px solid #3182ce;outline-offset:2px}.album-year span:last-child{text-align:right;font-variant-numeric:tabular-nums}.album-year-track{display:block;background:var(--line);border-radius:4px;height:13px;overflow:hidden}.album-year-track i{height:100%;background:#5287a8;display:block;border-radius:3px}.album-evidence small{display:block;margin-top:14px;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);line-height:1.6}
+@media(max-width:520px){.album-evidence{padding:12px}.album-year{grid-template-columns:50px minmax(30px,1fr) minmax(76px,auto);gap:5px;font-size:13px}}

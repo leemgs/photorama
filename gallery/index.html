@@ -24,6 +24,45 @@ images:
   <p>{{ page.images | size }} albums · 사진을 눌러 크게 감상하세요</p>
 </div>
 
+{% comment %}Read only the public album front matter. Count the entries already rendered on each album page.{% endcomment %}
+{% assign photo_total = 0 %}
+{% assign known_albums = 0 %}
+{% for image in page.images %}
+  {% assign album_file = image.gallery-folder | append: 'index.html' %}
+  {% assign album = site.pages | where: 'url', image.gallery-folder | first %}
+  {% unless album %}{% assign album = site.pages | where: 'url', album_file | first %}{% endunless %}
+  {% if album and album.images %}
+    {% assign album_count = album.images | size %}
+    {% assign photo_total = photo_total | plus: album_count %}
+    {% assign known_albums = known_albums | plus: 1 %}
+  {% endif %}
+{% endfor %}
+<section class="album-evidence" aria-label="Album overview by year">
+  <h2>연도별 사진 기록 · Albums by year</h2>
+  {% if known_albums == page.images.size %}
+  <p>{{ page.images | size }} albums · {{ photo_total }} photos in the listed albums</p>
+  {% else %}<p>{{ known_albums }} of {{ page.images | size }} album counts available</p>{% endif %}
+  <div class="album-year-list">
+  {% for image in page.images %}
+    {% assign album_file = image.gallery-folder | append: 'index.html' %}
+    {% assign album = site.pages | where: 'url', image.gallery-folder | first %}
+    {% unless album %}{% assign album = site.pages | where: 'url', album_file | first %}{% endunless %}
+    <a class="album-year" href="{{ image.gallery-folder | relative_url }}">
+      <strong>{{ image.gallery-date }}</strong>
+      {% if album and album.images %}
+        {% assign album_count = album.images | size %}
+        {% if photo_total > 0 %}
+        {% assign share = album_count | times: 100.0 | divided_by: photo_total %}
+        <span class="album-year-track" aria-hidden="true"><i style="width:{{ share }}%"></i></span>
+        {% else %}<span></span>{% endif %}
+        <span>{{ album_count }} photos</span>
+      {% else %}<span></span><span>Count unavailable</span>{% endif %}
+    </a>
+  {% endfor %}
+  </div>
+  <small>Source · listed album pages and their image entries. Bar length is a share of the available photo count, not the length of a year. Archived albums outside this list are not counted.</small>
+</section>
+
 <div class="album-grid">
   {% for image in page.images %}
   <a class="album-card" href="{{ image.gallery-folder | relative_url }}">
